@@ -1,0 +1,167 @@
+#sipra{font-family:Inter,system-ui,sans-serif;color:#1e293b;background:#f3f6fb;border:1px solid #dce3ed;border-radius:12px;overflow:hidden;font-size:12px;height:760px;display:flex}
+#sipra *{box-sizing:border-box}
+#sipra aside{width:191px;flex-shrink:0;background:#172554;color:#cbd5e1;display:flex;flex-direction:column;padding:19px 11px;overflow:auto}
+#sipra .brand{display:flex;align-items:center;gap:10px;padding:0 9px 23px;color:white}
+#sipra .logo{width:35px;height:35px;background:#3978ed;border-radius:10px;display:grid;place-items:center;font-size:21px}
+#sipra .brand b{font-size:19px;letter-spacing:1px}
+#sipra .brand small{display:block;font-size:9px;color:#a7bbdf;letter-spacing:0}
+#sipra .navlabel{font-size:9px;letter-spacing:1.1px;color:#91a7cf;padding:15px 10px 7px;text-transform:uppercase}
+#sipra .nav{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px;border:0;background:transparent;color:#cbd5e1;border-radius:6px;font:inherit;cursor:pointer;margin:2px 0}
+#sipra .nav:hover,#sipra .nav.active{background:#2b4686;color:white}
+#sipra .nav.active{box-shadow:inset 3px 0 #78a7ff}
+#sipra .nav svg{width:16px;height:16px;flex-shrink:0}
+#sipra main{flex:1;min-width:0;display:flex;flex-direction:column;overflow:hidden}
+#sipra header{height:57px;flex-shrink:0;background:white;border-bottom:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;padding:0 20px}
+#sipra .headright{display:flex;align-items:center;gap:10px}
+#sipra .avatar{width:30px;height:30px;border-radius:50%;background:#dbeafe;color:#1d4ed8;display:grid;place-items:center;font-weight:bold}
+#sipra .content{padding:22px;overflow:auto;flex:1}
+#sipra h1{font-size:24px;margin:0 0 5px;letter-spacing:-.7px;color:#172554}
+#sipra h2{font-size:15px;margin:0 0 15px;color:#172554}
+#sipra h3{font-size:13px;margin:0 0 10px}
+#sipra p{line-height:1.55;margin:6px 0}
+#sipra .muted{color:#64748b}
+#sipra .heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+#sipra .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+#sipra .panel,#sipra .kpi{background:white;border:1px solid #e0e6ef;border-radius:9px;padding:16px;min-width:0}
+#sipra .kpi strong{font-size:26px;display:block;margin:10px 0 4px;letter-spacing:-1px}
+#sipra .kpi small{font-size:10px;color:#64748b}
+#sipra .kpi .sym{float:right;background:#eff6ff;color:#2563eb;padding:6px;border-radius:7px;font-size:15px}
+#sipra .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+#sipra .wide{margin-bottom:16px}
+#sipra .btn{font:inherit;font-weight:600;border:1px solid #d5dfed;color:#334155;background:white;border-radius:6px;padding:9px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#sipra .btn:hover{background:#eff6ff}
+#sipra .primary{background:#2563eb;border-color:#2563eb;color:white}
+#sipra .primary:hover{background:#1d4ed8}
+#sipra .dangerbtn{color:#b91c1c}
+#sipra input,#sipra select,#sipra textarea{font:inherit;background:white;color:#1e293b;padding:9px 10px;border:1px solid #d5dfed;border-radius:6px;min-width:0;outline:none}
+#sipra input:focus,#sipra select:focus,#sipra textarea:focus{border-color:#2563eb;box-shadow:0 0 0 2px #dbeafe}
+#sipra label{display:block;font-weight:600;color:#475569;font-size:11px}
+#sipra label input,#sipra label select,#sipra label textarea{display:block;width:100%;margin-top:6px;font-weight:400}
+#sipra .formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+#sipra .tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+#sipra .tools input{flex:1;min-width:140px}
+#sipra .tablewrap{overflow:auto}
+#sipra table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-size:11px}
+#sipra th{background:#f5f7fb;color:#64748b;font-weight:600;padding:10px 9px}
+#sipra td{border-bottom:1px solid #edf1f7;padding:11px 9px}
+#sipra tr:last-child td{border-bottom:0}
+#sipra tbody tr:hover{background:#f8faff}
+#sipra .pill{display:inline-flex;align-items:center;gap:4px;border-radius:5px;padding:4px 7px;font-size:10px;font-weight:600}
+#sipra .alto,#sipra .activo,#sipra .completado,#sipra .validado{background:#e7f7ed;color:#15803d}
+#sipra .medio,#sipra .candidato,#sipra .pendiente,#sipra .planificado{background:#fff3dc;color:#a16207}
+#sipra .bajo,#sipra .fallido{background:#fee9e9;color:#b91c1c}
+#sipra .neutral{background:#eef2f7;color:#52627b}
+#sipra .link{border:0;background:none;color:#2563eb;cursor:pointer;font:inherit;padding:2px 4px}
+#sipra .bar{height:10px;border-radius:4px;background:#eef2f7;overflow:hidden;margin:7px 0}
+#sipra .bar div{height:100%;border-radius:4px}
+#sipra .between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#sipra .notice{border:1px solid #bfdbfe;background:#eff6ff;color:#31598d;border-radius:7px;padding:11px 13px;line-height:1.5;margin:12px 0}
+#sipra .donut{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;flex-shrink:0}
+#sipra .donutinner{width:94px;height:94px;border-radius:50%;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#sipra .donutinner strong{font-size:24px}
+#sipra .legend{display:flex;align-items:center;gap:7px;margin:10px 0}
+#sipra .dot{width:9px;height:9px;border-radius:3px;display:inline-block;flex-shrink:0}
+#sipra .tabs{display:flex;gap:5px;margin:0 0 16px;border-bottom:1px solid #dce3ed}
+#sipra .tab{border:0;background:none;padding:10px 13px;cursor:pointer;font:inherit;color:#64748b;border-bottom:2px solid transparent}
+#sipra .tab.on{color:#2563eb;border-color:#2563eb;font-weight:bold}
+#sipra .stage{display:flex;gap:8px;margin:12px 0}
+#sipra .stage button{flex:1;padding:10px;border:1px solid #dce3ed;background:white;color:#64748b;border-radius:7px;cursor:pointer;font:inherit}
+#sipra .stage button.on{border-color:#2563eb;background:#eff6ff;color:#1d4ed8;font-weight:bold}
+#sipra .stage b{display:block;font-size:15px}
+#sipra .result{text-align:center;padding:18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;margin:12px 0}
+#sipra .result strong{font-size:30px;display:block}
+#sipra .empty{text-align:center;padding:40px 15px;color:#64748b}
+#sipra .modalwrap{position:absolute;inset:0;background:#17255466;display:flex;align-items:center;justify-content:center;z-index:10;padding:20px}
+#sipra .modal{background:white;border-radius:12px;padding:22px;width:440px;max-width:100%;box-shadow:0 12px 44px #0002;max-height:90%;overflow:auto}
+#sipra .modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+#sipra .toast{position:absolute;right:17px;bottom:18px;background:#172554;color:white;box-shadow:0 5px 20px #0003;border-radius:8px;padding:13px 18px;z-index:20;max-width:80%}
+#sipra .matrix{display:grid;grid-template-columns:52px repeat(3,1fr);gap:4px;align-items:center;text-align:center}
+#sipra .matrix div{padding:12px 4px;border-radius:4px}
+#sipra .matrix .diag{background:#2563eb;color:white;font-weight:bold}
+#sipra .matrix .off{background:#e8effb;color:#334155}
+#sipra .foot{color:#94a3b8;font-size:10px;margin-top:auto;padding:18px 10px 0}
+#sipra .hamb{display:none}
+@media(max-width:680px){#sipra aside{width:53px;padding:12px 5px}#sipra .brand{padding:0 3px 15px}#sipra .brand div:last-child,#sipra .nav span,#sipra .navlabel,#sipra .foot{display:none}#sipra .nav{justify-content:center;padding:12px 4px}#sipra .cards{grid-template-columns:repeat(2,1fr)}#sipra .two{grid-template-columns:1fr}#sipra .content{padding:13px}#sipra header{padding:0 12px}#sipra .headright .desktop{display:none}#sipra h1{font-size:20px}}
+/* Full-window adaptation of the original SIPRA prototype. */
+:root{color-scheme:light;--nav:#172554;--accent:#2563eb;--surface:#f3f6fb;--line:#e0e6ef}
+#sipra .full{width:100%;margin-top:8px}
+#sipra .pager{margin-top:18px;gap:16px;flex-wrap:wrap}
+#sipra .pager .btn{margin-left:6px}
+#sipra .distribution{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+#sipra .distribution>div:last-child{flex:1;min-width:100px}
+#sipra .distribution .legend b{margin-left:auto}
+#sipra .follow-note{padding:12px 0;border-bottom:1px solid #e2e8f0}
+#sipra .form-error{color:#b91c1c}
+#sipra .panel p{overflow-wrap:anywhere}
+html,body{margin:0;min-width:320px;height:100%;background:var(--surface)}
+body{font-family:Inter,"Segoe UI",system-ui,sans-serif}
+::selection{background:#bfdbfe;color:#172554}
+*{scrollbar-width:thin;scrollbar-color:#a6b5ca transparent}
+#sipra{height:100dvh;min-height:480px;border:0;border-radius:0;font-size:16px}
+#sipra aside{width:254px;padding:28px 16px 20px}
+#sipra .brand{padding:0 10px 25px;gap:12px}
+#sipra .brand b{font-size:25px;letter-spacing:.03em}
+#sipra .brand small{font-size:12px;margin-top:3px}
+#sipra .logo{width:42px;height:42px;border-radius:12px}
+#sipra .logo svg{width:26px;height:26px}
+#sipra .navlabel{font-size:11px;font-weight:600;padding-top:22px;letter-spacing:.08em;color:#b5c5e2}
+#sipra .nav{font-size:14px;padding:12px 10px;gap:11px;min-height:44px}
+#sipra .nav.active{box-shadow:none;background:#2b4686}
+#sipra .nav svg{width:19px;height:19px}
+#sipra .foot{font-size:12px;color:#b5c5e2;line-height:1.7}
+#sipra header{height:74px;padding:0 34px;font-size:14px}
+#sipra .breadcrumb{color:#475569;font-weight:500}
+#sipra .breadcrumb span{color:#94a3b8;margin:0 12px}
+#sipra .avatar{width:36px;height:36px}
+#sipra .content{padding:32px 34px;outline:none}
+#sipra h1{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.2;margin-bottom:8px}
+#sipra h2{font-size:18px;letter-spacing:-.01em;margin-bottom:22px}
+#sipra h3{font-size:16px}
+#sipra .heading{margin-bottom:28px}
+#sipra .heading .muted{font-size:15px}
+#sipra .panel,#sipra .kpi{padding:23px;border-radius:12px}
+#sipra .cards{gap:16px;margin-bottom:22px}
+#sipra .kpi strong{font-size:34px;letter-spacing:-.03em;margin:14px 0 7px;color:#172554}
+#sipra .kpi small{font-size:13px}
+#sipra .kpi .muted{font-size:14px}
+#sipra .sym{display:none}
+#sipra .two{gap:20px;margin-bottom:22px}
+#sipra .wide{margin-bottom:22px}
+#sipra .btn{min-height:42px;font-size:14px;padding:10px 15px;transition:background .15s}
+#sipra .btn:disabled{cursor:not-allowed;background:#eef2f7;color:#64748b}
+#sipra .link{font-size:14px;min-height:36px}
+#sipra input,#sipra select,#sipra textarea{font-size:15px;min-height:42px;caret-color:#2563eb}
+#sipra input[type=checkbox]{min-height:20px;width:20px;accent-color:#2563eb}
+#sipra input::placeholder{color:#64748b;opacity:1}
+#sipra label{font-size:14px;line-height:1.5}
+#sipra .formgrid{gap:20px;margin:20px 0}
+#sipra table{font-size:14px}
+#sipra th,#sipra td{padding:15px 12px}
+#sipra th{font-size:13px}
+#sipra .pill{font-size:12px;padding:5px 9px}
+#sipra .notice{font-size:14px;line-height:1.6;margin:0 0 22px;border-radius:8px}
+#sipra .bar{height:8px;margin:10px 0 21px}
+#sipra .between{font-size:14px}
+#sipra .donut{width:156px;height:156px}
+#sipra .donutinner{width:116px;height:116px}
+#sipra .donutinner strong{font-size:30px}
+#sipra .donutinner span{font-size:13px}
+#sipra small{font-size:13px}
+#sipra .empty svg{width:40px;height:40px;margin-bottom:12px;color:#8495ad}
+#sipra .result{border:0;border-radius:0;background:#f6f8fc}
+#sipra .prediction-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,1fr);gap:22px;align-items:start}
+#sipra .prediction-result{position:sticky;top:0}
+#sipra details{border-bottom:1px solid #e2e8f0;padding:17px 0}
+#sipra details:first-child{padding-top:0}
+#sipra summary{cursor:pointer;font-size:16px;font-weight:600;color:#172554;padding:5px}
+#sipra footer{padding:13px 34px;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-between;gap:12px;font-size:12px;color:#64748b}
+#sipra #real-error,#sipra #edit-error{color:#b91c1c}
+#sipra :focus-visible{outline:3px solid #60a5fa;outline-offset:3px}
+#sipra .skip{position:absolute;left:16px;top:-70px;background:#fff;color:#172554;z-index:50;padding:12px}
+#sipra .skip:focus{top:12px}
+#sipra .toast{font-size:14px}
+@media(min-width:1600px){#sipra .content{padding:40px 5%}}
+@media(max-width:1100px){#sipra aside{width:222px;padding:22px 12px}#sipra .content{padding:26px 22px}#sipra header{padding:0 22px}#sipra .cards{grid-template-columns:repeat(2,minmax(0,1fr))}#sipra .two{grid-template-columns:1fr}#sipra .prediction-layout{grid-template-columns:1fr}#sipra .prediction-result{position:static}}
+@media(max-width:680px){#sipra aside{width:60px;padding:16px 6px}#sipra .brand{padding:0 3px 20px}#sipra .brand div:last-child,#sipra .navlabel,#sipra .nav span,#sipra .foot{display:none}#sipra .logo{width:36px;height:36px}#sipra .nav{padding:12px 4px;justify-content:center}#sipra .nav svg{width:21px;height:21px}#sipra .content{padding:22px 16px}#sipra header{height:62px;padding:0 16px}#sipra .breadcrumb{font-size:12px}#sipra .breadcrumb span{margin:0 5px}#sipra .cards{gap:10px}#sipra .panel,#sipra .kpi{padding:16px}#sipra .kpi strong{font-size:28px}#sipra h1{font-size:26px}#sipra .formgrid{grid-template-columns:1fr}#sipra .headright .desktop{display:none}#sipra footer{padding:12px 16px}#sipra footer span{display:none}#sipra .tab{font-size:14px;padding:10px 8px}#sipra .stage button{font-size:12px}#sipra .between{flex-wrap:wrap}#sipra .tools input{width:100%}#sipra .heading .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){#sipra *{transition:none;scroll-behavior:auto}}
+@media print{html,body,#sipra{height:auto;overflow:visible}#sipra aside,#sipra header,#sipra footer,#sipra .tools,#sipra .toast{display:none}#sipra main,#sipra .content{overflow:visible;display:block}#sipra .content{padding:0}#sipra table{white-space:normal}#sipra .panel{border:0}}

@@ -29,3 +29,8 @@ build/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local database exports, datasets and trained artifacts
+data/
+models/
+backups/
