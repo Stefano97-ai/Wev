@@ -28,7 +28,7 @@
 #sipra .kpi .sym{float:right;background:#eff6ff;color:#2563eb;padding:6px;border-radius:7px;font-size:15px}
 #sipra .two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
 #sipra .wide{margin-bottom:16px}
-#sipra .btn{font:inherit;font-weight:600;border:1px solid #d5dfed;color:#334155;background:white;border-radius:6px;padding:9px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#sipra .btn{font:inherit;font-weight:600;border:1px solid #d5dfed;color:#334155;background:white;border-radius:6px;padding:9px 12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
 #sipra .btn:hover{background:#eff6ff}
 #sipra .primary{background:#2563eb;border-color:#2563eb;color:white}
 #sipra .primary:hover{background:#1d4ed8}
@@ -51,7 +51,9 @@
 #sipra .medio,#sipra .candidato,#sipra .pendiente,#sipra .planificado{background:#fff3dc;color:#a16207}
 #sipra .bajo,#sipra .fallido{background:#fee9e9;color:#b91c1c}
 #sipra .neutral{background:#eef2f7;color:#52627b}
-#sipra .link{border:0;background:none;color:#2563eb;cursor:pointer;font:inherit;padding:2px 4px}
+#sipra .link{border:0;background:none;color:#2563eb;cursor:pointer;font:inherit;padding:2px 4px;text-decoration:none}
+#sipra .link:hover{text-decoration:underline}
+#sipra .headtools{margin-bottom:0}
 #sipra .bar{height:10px;border-radius:4px;background:#eef2f7;overflow:hidden;margin:7px 0}
 #sipra .bar div{height:100%;border-radius:4px}
 #sipra .between{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -98,13 +100,13 @@ body{font-family:Inter,"Segoe UI",system-ui,sans-serif}
 ::selection{background:#bfdbfe;color:#172554}
 *{scrollbar-width:thin;scrollbar-color:#a6b5ca transparent}
 #sipra{height:100dvh;min-height:480px;border:0;border-radius:0;font-size:16px}
-#sipra aside{width:254px;padding:28px 16px 20px}
-#sipra .brand{padding:0 10px 25px;gap:12px}
+#sipra aside{width:254px;padding:24px 16px 18px}
+#sipra .brand{padding:0 10px 18px;gap:12px}
 #sipra .brand b{font-size:25px;letter-spacing:.03em}
 #sipra .brand small{font-size:12px;margin-top:3px}
 #sipra .logo{width:42px;height:42px;border-radius:12px}
 #sipra .logo svg{width:26px;height:26px}
-#sipra .navlabel{font-size:11px;font-weight:600;padding-top:22px;letter-spacing:.08em;color:#b5c5e2}
+#sipra .navlabel{font-size:11px;font-weight:600;padding:16px 10px 6px;letter-spacing:.08em;color:#b5c5e2}
 #sipra .nav{font-size:14px;padding:12px 10px;gap:11px;min-height:44px}
 #sipra .nav.active{box-shadow:none;background:#2b4686}
 #sipra .nav svg{width:19px;height:19px}

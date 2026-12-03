@@ -2,9 +2,9 @@
 const root=document.getElementById('sipra');root.style.position='relative';
 const icons={home:'M3 10 12 3l9 7v11h-6v-7H9v7H3z',users:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2 M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8 M17 4a4 4 0 0 1 0 8 M22 21v-2a4 4 0 0 0-3-4',calendar:'M4 5h16v16H4z M8 2v6 M16 2v6 M4 11h16',book:'M5 3h14v18H5z M8 7h8 M8 11h8 M8 15h5',brain:'M12 3v18 M12 5c-5-5-10 1-6 5-6 4-1 10 6 8 M12 5c5-5 10 1 6 5 6 4 1 10-6 8',chart:'M3 3v18h18 M7 16v-5 M12 16V6 M17 16V9',history:'M3 12a9 9 0 1 1 3 7 M3 4v8h8 M12 7v6l4 2',db:'M4 6c0-5 16-5 16 0s-16 5-16 0 M4 6v12c0 5 16 5 16 0V6 M4 12c0 5 16 5 16 0',settings:'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8 M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2',check:'M3 12l6 6L21 6',file:'M5 3h9l5 5v13H5z M14 3v6h5 M8 13h8 M8 17h8'};
 const svg=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="${icons[k]||icons.book}"/></svg>`;
-const groups=[['General',[['Inicio','home']]],['Gestión académica',[['Estudiantes','users'],['Periodos académicos','calendar'],['Registros académicos','book']]],['Predicción y seguimiento',[['Predicción individual','brain'],['Predicción masiva','users'],['Seguimiento académico','check'],['Historial','history']]],['Machine Learning',[['Datasets','db'],['Modelos ML','brain'],['Entrenamiento','settings'],['Evaluación de modelos','chart']]],['Administración',[['Reportes','file'],['Configuración','settings']]]];
-let students=[],periods=[],models=[],datasets=[],history=[],latest=[],follow=[],jobs=[],config={days:7,min:100},predictionCount=0;
-let page='Inicio',query='',filter='Todos',periodFilter='Todos',stage='E2',selected='',result=null,mode='record',modal=null,pageNumber=1,busy=false,loading=true,loadError='',modelFilter='',batchIds=new Set();
+const groups=[['General',[['Inicio','home']]],['Gestión académica',[['Estudiantes','users'],['Periodos académicos','calendar']]],['Predicción y seguimiento',[['Predicción individual','brain'],['Predicción masiva','users'],['Seguimiento académico','check'],['Historial','history']]],['Machine Learning',[['Datasets','db'],['Modelos ML','chart']]]];
+let students=[],periods=[],models=[],datasets=[],history=[],latest=[],follow=[],jobs=[],predictionCount=0;
+let page='Inicio',query='',filter='Todos',periodFilter='Todos',stage='E2',mlTab='versions',selected='',result=null,mode='record',modal=null,pageNumber=1,busy=false,loading=true,loadError='',modelFilter='',batchIds=new Set();
 const manualValues={};
 const colors={Bajo:'#dc2626',Medio:'#d97706',Alto:'#16a34a'};
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -55,7 +55,7 @@ function dashboard(){
 }
 function studentsPage(){
  const p=pagination(filtered());
- return heading('Estudiantes','Registros anónimos del dataset y fichas manuales persistentes.',btn('Nuevo estudiante','new-student',true))+panel('',tools()+table(['Código','Nombre / referencia','Edad','Asignatura','Periodo','Estado','Acciones'],p.rows.map(s=>[esc(s.id),esc(s.name),s.age,esc(s.subject),esc(s.period),pill(s.active?'Activo':'Inactivo'),link('Ver','detail:'+s.id)+link('Editar','edit-student:'+s.id)]))+p.html);
+ return heading('Estudiantes','Fichas académicas, notas parciales (G1, G2), nota final observada (G3) y estado.',btn('Nuevo estudiante','new-student',true))+panel('',tools()+table(['Código','Nombre / referencia','Asignatura','Periodo','G1','G2','G3','Nivel observado','Estado','Acciones'],p.rows.map(s=>[esc(s.id),esc(s.name),esc(s.subject),esc(s.period),grade(s.g1),grade(s.g2),grade(s.g3),s.g3==null?pill('Pendiente'):pill(cls(s.g3)),pill(s.active?'Activo':'Inactivo'),link('Ver','detail:'+s.id)+link('Editar','edit-student:'+s.id)]))+p.html);
 }
 function detail(){
  const s=student(selected);if(!s)return studentsPage();
@@ -66,9 +66,6 @@ function detail(){
 }
 function periodPage(){
  return heading('Periodos académicos','Organiza los registros sin atribuir fechas ficticias al dataset.',btn('Nuevo periodo','new-period',true))+panel('',table(['Código','Nombre','Inicio','Fin','Estado','Acción'],periods.map(p=>[esc(p.code),esc(p.name),esc(p.start||'No informado'),esc(p.end||'No informado'),pill(p.status),link('Editar','edit-period:'+p.code)])));
-}
-function recordPage(){
- const p=pagination(filtered());return heading('Registros académicos','Notas persistentes con historial de cambios.')+panel('',tools()+table(['Registro','Asignatura','G1','G2','G3','Nivel observado','Acción'],p.rows.map(s=>[esc(s.name),esc(s.subject),grade(s.g1),grade(s.g2),grade(s.g3),pill(cls(s.g3)),link('Editar notas','edit-student:'+s.id)]))+p.html);
 }
 function basicFields(s={}){
  const fields=[['age','Edad',s.age??'',15,22],['failures','Desaprobaciones anteriores',s.failures??'',0,3],['traveltime','Tiempo de traslado (1 a 4)',s.travel??'',1,4],['G1','Nota del primer periodo (G1)',s.g1??'',0,20],['G2','Nota del segundo periodo (G2)',s.g2??'',0,20]];
@@ -98,7 +95,8 @@ function followPage(){
 }
 function historyPage(){
  const p=pagination(history.filter(h=>(h.name+' '+h.model_id+' '+h.stage).toLowerCase().includes(query.toLowerCase())));
- return heading('Historial','Últimos 2.000 resultados. El CSV incluye el historial completo.')+panel('', '<div class="tools"><input id="search" aria-label="Buscar registros" placeholder="Buscar registro, modelo o etapa" value="'+esc(query)+'"></div>'+historyTable(p.rows)+p.html);
+ const actions='<div class="tools headtools"><a class="btn primary" href="/api/report.csv" download="sipra-predicciones.csv">Descargar CSV completo</a>'+btn('Imprimir / guardar PDF','print')+'</div>';
+ return heading('Historial','Consulta los últimos 2.000 resultados, imprime la vista actual o exporta el historial completo en CSV.',actions)+panel('', '<div class="tools"><input id="search" aria-label="Buscar registros" placeholder="Buscar registro, modelo o etapa" value="'+esc(query)+'"></div>'+historyTable(p.rows)+p.html);
 }
 function datasetsPage(){
  return heading('Datasets','Archivos originales conservados, importación validada y control de duplicados.')+
@@ -106,31 +104,25 @@ function datasetsPage(){
  panel('Importar registros','<form id="import-form"><p class="muted">CSV separado por coma o punto y coma. Columnas: age, failures, traveltime, G1, G2. Opcionales: G3, name, asignatura. Máximo 3 MB; todas las filas se validan antes de guardar.</p><div class="formgrid"><label>Archivo CSV<input name="file" type="file" accept=".csv,text/csv" required></label><label>Periodo<select name="period">'+opt(periods.map(p=>p.code),'UCI-HIST')+'</select></label></div><button class="btn primary">Importar a PostgreSQL</button><p class="form-error" role="alert"></p></form>');
 }
 function modelsPage(){
- return heading('Modelos ML','Versiones entrenadas, métricas verificables y activación por etapa.')+
- notice('El 86.75% del prototipo es una referencia histórica no reproducida. Los porcentajes de esta tabla son mediciones de las nuevas versiones reconstruidas.')+
- panel('',table(['Versión','Etapa','Modelo','Accuracy','F1 macro','Estado','Acción'],models.map(m=>[esc(m.id),m.stage,esc(m.name),m.acc.toFixed(2)+'%',m.f1.toFixed(2)+'%',pill(m.status),m.active?link('Evaluación','evaluate:'+m.id):btn('Activar versión','activate:'+m.id)])));
-}
-function trainingPage(){
- return heading('Entrenamiento','Entrena una nueva versión candidata sin sustituir el modelo activo.')+
- panel('Regresión logística','<form id="training-form"><p>Dataset original de Student Performance. StandardScaler, C=1 y ponderación de clases. Separación por grupos, semilla 42. No se eliminan filas del conjunto de prueba.</p><div class="formgrid"><label>Etapa<select name="stage">'+opt(['E0','E1','E2'],'E2')+'</select></label><label>Dataset<input readonly value="Student Performance original"></label></div><p class="muted">Este procedimiento reconstruido no reproduce la búsqueda de ajustes del experimento histórico. Los datasets importados quedan disponibles para gestión; no se incorporan automáticamente a esta receta de entrenamiento.</p><button class="btn primary">Entrenar modelo real</button><p class="form-error" role="alert"></p></form>','wide')+
- panel('Ejecuciones',table(['Ejecución','Estado','Resultado','Fecha'],jobs.map(j=>[esc(j.id),pill(j.status),esc(j.detail),esc(date(j.created_at))]))+btn('Actualizar ejecuciones','refresh'));
-}
-function evaluationPage(){
- const m=models.find(x=>x.id===modelFilter)||models.find(x=>x.stage==='E2'&&x.active)||models[0];if(!m)return heading('Evaluación de modelos','Todavía no hay modelos.');
- const d=m.metadata;
- return heading('Evaluación de modelos','Métricas calculadas sobre registros reservados.')+
- panel('', '<label for="model-filter">Versión del modelo</label><select id="model-filter" class="full">'+models.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===m.id?'selected':'')+'>'+esc(x.stage+' · '+x.name+' · '+x.id)+'</option>').join('')+'</select>','wide')+
- '<div class="two">'+panel(m.name+' · '+m.stage,metric('Accuracy',m.acc)+metric('F1 macro',m.f1)+metric('Recall de rendimiento bajo',m.rec,colors.Bajo))+
- panel('Matriz de confusión', '<p class="muted">Filas: nivel observado. Columnas: nivel predicho.</p>'+table(['Observado / Predicho',...d.labels],d.confusion_matrix.map((row,i)=>[esc(d.labels[i]),...row])))+'</div>'+
- panel('Protocolo y trazabilidad','<p>'+esc(d.evaluation)+'</p><p><b>Entrenamiento:</b> '+d.train_rows+' registros · <b>Prueba:</b> '+d.test_rows+' registros.</p><p><b>Variables:</b> '+esc(d.features.join(', '))+'</p><p>'+esc(d.limitations)+'</p><p class="muted">Hash del dataset: '+esc(d.dataset_sha256)+'</p><p>'+esc(d.recipe)+'</p>');
-}
-function reportsPage(){
- const p=pagination(history);
- return heading('Reportes','Resultados reales con modelo, etapa y fecha.')+panel('Reporte de rendimiento','<div class="tools"><a class="btn primary" href="/api/report.csv" download="sipra-predicciones.csv">Descargar CSV completo</a>'+btn('Imprimir / guardar PDF','print')+'</div><p class="muted">La impresión incluye la página de resultados visible; el CSV contiene el historial completo.</p>'+historyTable(p.rows)+p.html);
-}
-function settingsPage(){
- return heading('Configuración','Preferencias guardadas en PostgreSQL.')+panel('Seguimiento y entrenamiento','<form id="settings-form"><div class="formgrid"><label>Intervalo orientativo de seguimiento (días)<input name="days" type="number" min="1" max="365" value="'+config.days+'" required></label><label>Mínimo de registros para entrenar<input name="min" type="number" min="10" max="1000000" value="'+config.min+'" required></label></div><p class="muted">El intervalo es una referencia para el docente; no envía avisos ni programa entrenamientos automáticos.</p><button class="btn primary">Guardar preferencias</button><p class="form-error" role="alert"></p></form>')+
- notice('Servicio local · PostgreSQL independiente · Sin autenticación multiusuario. La base y las credenciales permanecen en este equipo.');
+ const tabs='<div class="tabs"><button type="button" class="tab '+(mlTab==='versions'?'on':'')+'" data-act="mltab:versions">Versiones</button><button type="button" class="tab '+(mlTab==='eval'?'on':'')+'" data-act="mltab:eval">Evaluación y métricas</button><button type="button" class="tab '+(mlTab==='train'?'on':'')+'" data-act="mltab:train">Entrenamiento</button></div>';
+ if(mlTab==='eval'){
+  const m=models.find(x=>x.id===modelFilter)||models.find(x=>x.stage==='E2'&&x.active)||models[0];
+  if(!m)return heading('Modelos ML','Todavía no hay modelos entrenados.')+tabs;
+  const d=m.metadata;
+  return heading('Modelos ML','Métricas calculadas sobre registros reservados y trazabilidad del modelo.')+tabs+
+  panel('', '<label for="model-filter">Versión del modelo</label><select id="model-filter" class="full">'+models.map(x=>'<option value="'+esc(x.id)+'" '+(x.id===m.id?'selected':'')+'>'+esc(x.stage+' · '+x.name+' · '+x.id+(x.active?' (Activo)':' (Candidato)'))+'</option>').join('')+'</select>','wide')+
+  '<div class="two">'+panel(m.name+' · '+m.stage,metric('Accuracy',m.acc)+metric('F1 macro',m.f1)+metric('Recall de rendimiento bajo',m.rec,colors.Bajo))+
+  panel('Matriz de confusión', '<p class="muted">Filas: nivel observado. Columnas: nivel predicho.</p>'+table(['Observado / Predicho',...d.labels],d.confusion_matrix.map((row,i)=>[esc(d.labels[i]),...row])))+'</div>'+
+  panel('Protocolo y trazabilidad','<p>'+esc(d.evaluation)+'</p><p><b>Entrenamiento:</b> '+d.train_rows+' registros · <b>Prueba:</b> '+d.test_rows+' registros.</p><p><b>Variables:</b> '+esc(d.features.join(', '))+'</p><p>'+esc(d.limitations)+'</p><p class="muted">Hash del dataset: '+esc(d.dataset_sha256)+'</p><p>'+esc(d.recipe)+'</p>');
+ }
+ if(mlTab==='train'){
+  return heading('Modelos ML','Entrena una nueva versión candidata sin sustituir automáticamente el modelo activo.')+tabs+
+  panel('Regresión logística','<form id="training-form"><p>Dataset original de Student Performance. StandardScaler, C=1 y ponderación de clases. Separación por grupos, semilla 42. No se eliminan filas del conjunto de prueba.</p><div class="formgrid"><label>Etapa<select name="stage">'+opt(['E0','E1','E2'],'E2')+'</select></label><label>Dataset<input readonly value="Student Performance original"></label></div><p class="muted">Los datasets CSV importados para gestión académica no modifican automáticamente esta receta de entrenamiento.</p><button class="btn primary">Entrenar modelo candidato</button><p class="form-error" role="alert"></p></form>','wide')+
+  panel('Ejecuciones',table(['Ejecución','Estado','Resultado','Fecha'],jobs.map(j=>[esc(j.id),pill(j.status),esc(j.detail),esc(date(j.created_at))]))+btn('Actualizar ejecuciones','refresh'));
+ }
+ return heading('Modelos ML','Versiones entrenadas, métricas verificables y activación por etapa.')+tabs+
+ notice('El 86.75% del prototipo es una referencia histórica no reproducida. Los porcentajes de esta tabla son mediciones verificadas sobre el conjunto de prueba.')+
+ panel('',table(['Versión','Etapa','Modelo','Accuracy','F1 macro','Recall bajo','Estado','Acción'],models.map(m=>[esc(m.id),m.stage,esc(m.name),m.acc.toFixed(2)+'%',m.f1.toFixed(2)+'%',m.rec.toFixed(2)+'%',pill(m.status),link('Evaluación','evaluate:'+m.id)+(m.active?'':' '+btn('Activar','activate:'+m.id))])));
 }
 function editPage(){
  const s=student(modal.id),field=(label,key,value,type='text',extra='')=>'<label>'+label+'<input name="'+key+'" type="'+type+'" value="'+esc(value??'')+'" '+extra+'></label>';
@@ -151,14 +143,18 @@ function editPage(){
  return heading(title,'Los cambios se guardarán en la base de datos.',btn('Cancelar','cancel-edit'))+
  '<form id="edit-form" class="panel"><div class="formgrid">'+content+'</div><p class="form-error" role="alert"></p><button class="btn primary">Guardar cambios</button></form>';
 }
-const pages={'Inicio':dashboard,'Estudiantes':studentsPage,'Detalle':detail,'Periodos académicos':periodPage,'Registros académicos':recordPage,'Predicción individual':predictionPage,'Predicción masiva':batchPage,'Seguimiento académico':followPage,'Historial':historyPage,'Datasets':datasetsPage,'Modelos ML':modelsPage,'Entrenamiento':trainingPage,'Evaluación de modelos':evaluationPage,'Reportes':reportsPage,'Configuración':settingsPage};
-function render(){
+const pages={'Inicio':dashboard,'Estudiantes':studentsPage,'Detalle':detail,'Periodos académicos':periodPage,'Predicción individual':predictionPage,'Predicción masiva':batchPage,'Seguimiento académico':followPage,'Historial':historyPage,'Datasets':datasetsPage,'Modelos ML':modelsPage};
+function render(resetScroll=false){
+ const mainScroll=resetScroll?0:(root.querySelector('#main-content')?.scrollTop||0);
+ const navScroll=root.querySelector('aside')?.scrollTop||0;
  const active=page==='Detalle'?'Estudiantes':page;
  root.innerHTML='<a class="skip" href="#main-content">Saltar al contenido</a><aside aria-label="Navegación principal"><div class="brand"><div class="logo">'+svg('chart')+'</div><div><b>SIPRA</b><small>Rendimiento académico</small></div></div><nav>'+
  groups.map(([label,items])=>'<div class="navlabel">'+label+'</div>'+items.map(([name,icon])=>'<button class="nav '+(active===name?'active':'')+'" data-act="go:'+name+'" title="'+name+'" aria-label="'+name+'" '+(active===name?'aria-current="page"':'')+'>'+svg(icon)+'<span>'+name+'</span></button>').join('')).join('')+
  '</nav><div class="foot">SIPRA · Sistema local<br>Datos persistentes en PostgreSQL</div></aside><main><header><span class="breadcrumb">SIPRA <span>/</span>'+esc(page)+'</span><div class="headright"><span class="pill '+(loadError?'bajo':'activo')+' desktop">'+(loadError?'Sin conexión':'PostgreSQL · Local')+'</span>'+btn('Actualizar','refresh')+'</div></header><div class="content" id="main-content" tabindex="-1">'+
  (loading?heading('Cargando SIPRA','Consultando la base de datos…'):loadError?heading('No se pudo cargar SIPRA',loadError,btn('Reintentar','refresh',true)):modal?editPage():pages[page]())+
  '</div><footer>Apoyo al seguimiento docente <span>Datos y resultados guardados en este equipo.</span></footer></main><div id="notifications" role="status" aria-live="polite"></div>';
+ if(mainScroll)root.querySelector('#main-content').scrollTop=mainScroll;
+ if(navScroll)root.querySelector('aside').scrollTop=navScroll;
  document.title=page+' · SIPRA';
 }
 async function api(path,data){
@@ -166,11 +162,18 @@ async function api(path,data){
  let result;try{result=await response.json()}catch{throw new Error('El servicio devolvió una respuesta inválida. Reinicia SIPRA.')}
  if(!response.ok)throw new Error(result.error||'No se pudo completar la operación.');return result;
 }
-async function refresh(){
- const s=await api('/api/state');({students,periods,models,datasets,history,latest,follow,jobs,config}=s);predictionCount=s.prediction_count;
- loading=false;loadError='';render();
+let jobTimer;
+function scheduleJobPoll(){
+ clearTimeout(jobTimer);
+ if(jobs.some(j=>j.status==='En ejecución')){
+  jobTimer=setTimeout(async()=>{if(!busy){try{await refresh()}catch{}}},1500);
+ }
 }
-function navigate(name){if(busy)return;page=name;modal=null;query='';filter='Todos';periodFilter='Todos';pageNumber=1;result=null;render();root.querySelector('#main-content').focus()}
+async function refresh(){
+ const s=await api('/api/state');({students,periods,models,datasets,history,latest,follow,jobs}=s);predictionCount=s.prediction_count;
+ loading=false;loadError='';render();scheduleJobPoll();
+}
+function navigate(name){if(busy)return;page=name;modal=null;query='';filter='Todos';periodFilter='Todos';pageNumber=1;result=null;render(true);root.querySelector('#main-content').focus({preventScroll:true})}
 let toastTimer;
 function toast(message){const el=root.querySelector('#notifications');if(!el)return;el.className='toast';el.textContent=message;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.textContent='';el.className=''},6500)}
 async function perform(button,fn){
@@ -184,19 +187,20 @@ root.addEventListener('click',async e=>{
  const [action,...parts]=element.dataset.act.split(':');const value=parts.join(':');
  if(action==='go')return navigate(value);
  if(action==='refresh')return perform(element,async()=>{try{await refresh()}catch(err){loading=false;loadError=err.message;render()}});
- if(action==='prev'){pageNumber=Math.max(1,pageNumber-1);render()}
- if(action==='next'){pageNumber=Math.min(Number(value),pageNumber+1);render()}
+ if(action==='prev'){pageNumber=Math.max(1,pageNumber-1);render(true)}
+ if(action==='next'){pageNumber=Math.min(Number(value),pageNumber+1);render(true)}
  if(action==='stage'){stage=value;result=null;batchIds.clear();render()}
  if(action==='mode'){mode=value;result=null;render()}
  if(action==='detail'){selected=value;navigate('Detalle')}
  if(action==='predict-student'){selected=value;mode='record';navigate('Predicción individual')}
- if(action==='new-student'||action==='edit-student'){modal={kind:'student',id:value,version:student(value)?.version};render()}
- if(action==='new-period'||action==='edit-period'){modal={kind:'period',id:value};render()}
- if(action==='follow'){modal={kind:'follow',id:value};render()}
- if(action==='cancel-edit'){modal=null;render()}
+ if(action==='new-student'||action==='edit-student'){modal={kind:'student',id:value,version:student(value)?.version};render(true)}
+ if(action==='new-period'||action==='edit-period'){modal={kind:'period',id:value};render(true)}
+ if(action==='follow'){modal={kind:'follow',id:value};render(true)}
+ if(action==='cancel-edit'){modal=null;render(true)}
  if(action==='select-batch'){batchIds=new Set(filtered().filter(s=>valid(s)).map(s=>s.id));render()}
  if(action==='clear-batch'){batchIds.clear();render()}
- if(action==='evaluate'){modelFilter=value;navigate('Evaluación de modelos')}
+ if(action==='mltab'){mlTab=value;render()}
+ if(action==='evaluate'){modelFilter=value;mlTab='eval';page='Modelos ML';modal=null;render()}
  if(action==='print')window.print();
  if(action==='predict'||action==='run-batch')return perform(element,async()=>{
  const ids=action==='predict'?[selected]:[...batchIds];if(!ids.length||!ids[0])throw new Error('Selecciona al menos un registro.');
@@ -236,8 +240,7 @@ root.addEventListener('submit',async e=>{
  else await api('/api/followups',{id:modal.id,note:data.note,action:data.action});
  modal=null;await refresh();toast('Cambios guardados en PostgreSQL.');
  }
- if(form.id==='settings-form'){await api('/api/config',{days:Number(data.days),min:Number(data.min)});await refresh();toast('Preferencias guardadas.')}
- if(form.id==='training-form'){await api('/api/training',{stage:data.stage});await refresh();toast('Entrenamiento real iniciado. Actualiza ejecuciones para ver el resultado.')}
+ if(form.id==='training-form'){await api('/api/training',{stage:data.stage});await refresh();toast('Entrenamiento iniciado. El estado se actualizará automáticamente.')}
  if(form.id==='import-form'){
  const file=form.querySelector('input[type=file]').files[0];if(!file)throw new Error('Selecciona un CSV.');
  if(file.size>3000000)throw new Error('El archivo supera los 3 MB.');

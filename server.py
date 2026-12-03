@@ -103,8 +103,25 @@ class Handler(BaseHTTPRequestHandler):
         filename, content_type = files[path]
         self.send(200, (WEB / filename).read_bytes(), content_type + '; charset=utf-8')
 
+    def allowed_tunnel_host(self, host):
+        name = (host or '').split(':')[0].lower()
+        return name.endswith(('.devtunnels.ms', '.github.dev', '.app.github.dev'))
+
     def local_host(self):
-        return self.headers.get('Host') in (f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}')
+        host = self.headers.get('Host', '')
+        return host in (f'127.0.0.1:{self.server.server_port}', f'localhost:{self.server.server_port}', '127.0.0.1', 'localhost') or self.allowed_tunnel_host(host)
+
+    def allowed_origin(self):
+        origin = self.headers.get('Origin')
+        if not origin:
+            return True
+        if origin in (f'http://127.0.0.1:{self.server.server_port}', f'http://localhost:{self.server.server_port}'):
+            return True
+        parsed = urlsplit(origin)
+        if parsed.scheme != 'https' or not self.allowed_tunnel_host(parsed.netloc):
+            return False
+        forwarded = (self.headers.get('X-Forwarded-Host') or self.headers.get('Host') or '').split(',')[0].strip()
+        return not forwarded or parsed.netloc.lower() == forwarded.split(':')[0].lower() or forwarded.startswith(('127.0.0.1', 'localhost'))
 
     def do_POST(self):
         routes={'/api/students':services.save_student, '/api/periods':services.save_period,
@@ -114,8 +131,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path not in routes:
             return self.send(404, {'error': 'Ruta no encontrada.'})
         if not self.local_host(): return self.send(403, {'error':'Acceso local requerido.'})
-        origin = self.headers.get('Origin')
-        if origin and origin not in (f'http://127.0.0.1:{self.server.server_port}', f'http://localhost:{self.server.server_port}'):
+        if not self.allowed_origin():
             return self.send(403, {'error': 'Origen no permitido.'})
         try:
             length = int(self.headers.get('Content-Length', '0'))
